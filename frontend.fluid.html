@@ -1,0 +1,303 @@
+<div class="lebenslauf" itemscope itemtype="https://schema.org/Person">
+
+    <header class="lebenslauf__header">
+        <p class="lebenslauf__label">Lebenslauf</p>
+    </header>
+
+    <h2>PersÃ¶nliche Daten</h2>
+
+    <section class="lebenslauf__personal">
+      <div class="lebenslauf__data-grid">
+        <div class="lebenslauf__data-grid">
+            <p class="lebenslauf__data-row">
+                <strong>Vorname</strong>
+                <span itemprop="givenName">
+                    {data.keni_lebenslauf_vorname}
+                </span>
+            </p>
+
+            <p class="lebenslauf__data-row">
+                <strong>Nachname</strong>
+                <span itemprop="familyName">
+                    {data.keni_lebenslauf_nachname}
+                </span>
+            </p>
+
+            <p class="lebenslauf__data-row" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+                <strong>Adresse</strong>
+                <span>
+                    <span itemprop="streetAddress">
+                        {data.keni_lebenslauf_strasse}
+                    </span><br>
+                    <span itemprop="postalCode">
+                        {data.keni_lebenslauf_plz}
+                    </span>
+                    <span itemprop="addressLocality">
+                        {data.keni_lebenslauf_ort}
+                    </span>
+                </span>
+            </p>
+
+            <p class="lebenslauf__data-row">
+                <strong>Geburtsdatum</strong>
+                <span itemprop="birthDate">
+                    {data.keni_lebenslauf_geburtsdatum}
+                </span>
+            </p>
+
+            <f:if condition="{data.keni_lebenslauf_email}">
+                <p class="lebenslauf__data-row">
+                    <strong>E-Mail</strong>
+                    <span itemprop="email">
+                        {data.keni_lebenslauf_email}
+                    </span>
+                </p>
+            </f:if>
+
+            <f:if condition="{data.keni_lebenslauf_telefon}">
+                <p class="lebenslauf__data-row">
+                    <strong>Telefon</strong>
+                    <span itemprop="telephone">
+                        {data.keni_lebenslauf_telefon}
+                    </span>
+                </p>
+            </f:if>
+        </div>
+    </section>
+
+    <h2>Lebenslaufstationen</h2>
+
+    <div class="lebenslauf__stationen">
+        <f:for each="{data.keni_lebenslauf_stationen}" as="station" reverse="true">
+
+            <f:if condition="{station.typ} == 'schule' || {station.typ} == 'studium' || {station.typ} == 'ausbildung'">
+                <f:then>
+                    <article
+                        class="lebenslauf__station"
+                        itemprop="alumniOf"
+                        itemscope
+                        itemtype="https://schema.org/OrganizationRole"
+                    >
+                        <h3 itemprop="roleName">
+                            {station.titel}
+                        </h3>
+
+                        <f:if condition="{station.typ}">
+                            <p>
+                                <strong>Typ:</strong>
+                                <span itemprop="additionalType">
+                                    {station.typ}
+                                </span>
+                            </p>
+                        </f:if>
+
+                        <f:if condition="{station.organisation}">
+                            <p itemprop="alumniOf" itemscope itemtype="https://schema.org/EducationalOrganization">
+                                <strong>Schule / Bildungseinrichtung:</strong>
+                                <span itemprop="name">
+                                    {station.organisation}
+                                </span>
+                            </p>
+                        </f:if>
+
+                        <p>
+                            <f:if condition="{station.startdatum}">
+                                <strong>Von:</strong>
+                                <time
+                                    itemprop="startDate"
+                                    datetime="{station.startdatum -> f:format.date(format: 'Y-m-d')}"
+                                >
+                                    {station.startdatum -> f:format.date(format: 'm.Y')}
+                                </time>
+                            </f:if>
+
+                            <f:if condition="{station.aktuell}">
+                                <f:then>
+                                    <strong>Bis:</strong>
+                                    <span>heute</span>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{station.enddatum}">
+                                        <strong>Bis:</strong>
+                                        <time
+                                            itemprop="endDate"
+                                            datetime="{station.enddatum -> f:format.date(format: 'Y-m-d')}"
+                                        >
+                                            {station.enddatum -> f:format.date(format: 'm.Y')}
+                                        </time>
+                                    </f:if>
+                                </f:else>
+                            </f:if>
+                        </p>
+
+                        <f:if condition="{station.beschreibung}">
+                            <div itemprop="description">
+                                {station.beschreibung -> f:format.nl2br()}
+                            </div>
+                        </f:if>
+                    </article>
+                </f:then>
+
+                <f:else>
+                    <article
+                        class="lebenslauf__station"
+                        itemprop="hasOccupation"
+                        itemscope
+                        itemtype="https://schema.org/Role"
+                    >
+                        <h3 itemprop="roleName">
+                            {station.titel}
+                        </h3>
+
+                        <f:if condition="{station.typ}">
+                            <p>
+                                <strong>Typ:</strong>
+                                <span itemprop="additionalType">
+                                    {station.typ}
+                                </span>
+                            </p>
+                        </f:if>
+
+                        <f:if condition="{station.organisation}">
+                            <p itemprop="memberOf" itemscope itemtype="https://schema.org/Organization">
+                                <strong>Organisation:</strong>
+                                <span itemprop="name">
+                                    {station.organisation}
+                                </span>
+                            </p>
+                        </f:if>
+
+                        <p>
+                            <f:if condition="{station.startdatum}">
+                                <strong>Von:</strong>
+                                <time
+                                    itemprop="startDate"
+                                    datetime="{station.startdatum -> f:format.date(format: 'Y-m-d')}"
+                                >
+                                    {station.startdatum -> f:format.date(format: 'm.Y')}
+                                </time>
+                            </f:if>
+
+                            <f:if condition="{station.aktuell}">
+                                <f:then>
+                                    <strong>Bis:</strong>
+                                    <span>heute</span>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{station.enddatum}">
+                                        <strong>Bis:</strong>
+                                        <time
+                                            itemprop="endDate"
+                                            datetime="{station.enddatum -> f:format.date(format: 'Y-m-d')}"
+                                        >
+                                            {station.enddatum -> f:format.date(format: 'm.Y')}
+                                        </time>
+                                    </f:if>
+                                </f:else>
+                            </f:if>
+                        </p>
+
+                        <f:if condition="{station.beschreibung}">
+                            <div itemprop="description">
+                                {station.beschreibung -> f:format.nl2br()}
+                            </div>
+                        </f:if>
+                    </article>
+                </f:else>
+            </f:if>
+
+        </f:for>
+    </div>
+
+    <f:if condition="{data.keni_lebenslauf_kompetenzen}">
+        <section class="lebenslauf__kompetenzen" aria-labelledby="lebenslauf-kompetenzen-title">
+            <h2 id="lebenslauf-kompetenzen-title">Kompetenzen</h2>
+
+            <div class="lebenslauf__kompetenzen-list">
+                <f:for each="{data.keni_lebenslauf_kompetenzen}" as="kompetenz">
+
+                    <f:variable name="niveauLabel" value="{kompetenz.niveau}" />
+                    <f:variable name="niveauWert" value="0" />
+
+                    <f:switch expression="{kompetenz.niveau}">
+                        <f:case value="einsteiger">
+                            <f:variable name="niveauLabel" value="Einsteiger" />
+                            <f:variable name="niveauWert" value="20" />
+                        </f:case>
+
+                        <f:case value="grundlagen">
+                            <f:variable name="niveauLabel" value="Grundlagen" />
+                            <f:variable name="niveauWert" value="40" />
+                        </f:case>
+
+                        <f:case value="sicher">
+                            <f:variable name="niveauLabel" value="Sicher" />
+                            <f:variable name="niveauWert" value="60" />
+                        </f:case>
+
+                        <f:case value="gut">
+                            <f:variable name="niveauLabel" value="Gut" />
+                            <f:variable name="niveauWert" value="80" />
+                        </f:case>
+
+                        <f:case value="sehr_gut">
+                            <f:variable name="niveauLabel" value="Sehr gut" />
+                            <f:variable name="niveauWert" value="100" />
+                        </f:case>
+
+                        <f:case value="muttersprachler">
+                            <f:variable name="niveauLabel" value="Muttersprachler" />
+                            <f:variable name="niveauWert" value="100" />
+                        </f:case>
+                    </f:switch>
+
+                    <article class="lebenslauf__kompetenz lebenslauf__kompetenz--{kompetenz.kategorie} lebenslauf__kompetenz--niveau-{kompetenz.niveau}">
+                        <div class="lebenslauf__kompetenz-header">
+                            <h3 class="lebenslauf__kompetenz-title">
+                                <f:if condition="{kompetenz.kategorie} == 'sprache'">
+                                    <f:then>
+                                        <span itemprop="knowsLanguage">
+                                            {kompetenz.bezeichnung}
+                                        </span>
+                                    </f:then>
+                                    <f:else>
+                                        <span itemprop="knowsAbout">
+                                            {kompetenz.bezeichnung}
+                                        </span>
+                                    </f:else>
+                                </f:if>
+                            </h3>
+
+                            <f:if condition="{kompetenz.niveau}">
+                                <span class="lebenslauf__kompetenz-niveau">
+                                    {niveauLabel}
+                                </span>
+                            </f:if>
+                        </div>
+
+                        <f:if condition="{kompetenz.niveau}">
+                            <div
+                                class="progress lebenslauf__kompetenz-progress"
+                                role="progressbar"
+                                aria-label="{kompetenz.bezeichnung}: {niveauLabel}"
+                                aria-valuenow="{niveauWert}"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                            >
+                                <div class="progress-bar lebenslauf__kompetenz-bar lebenslauf__kompetenz-bar--{kompetenz.niveau}"></div>
+                            </div>
+                        </f:if>
+
+                        <f:if condition="{kompetenz.beschreibung}">
+                            <div class="lebenslauf__kompetenz-description">
+                                {kompetenz.beschreibung -> f:format.nl2br()}
+                            </div>
+                        </f:if>
+                    </article>
+
+                </f:for>
+            </div>
+        </section>
+    </f:if>
+
+</div>

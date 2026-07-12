@@ -1,0 +1,145 @@
+name: keni/lebenslauf
+typeName: keni_lebenslauf
+group: default
+prefixFields: true
+prefixType: full
+
+labelField: header
+
+fields:
+  - identifier: header
+    useExistingField: true
+    label: "Ueberschrift"
+
+  - identifier: vorname
+    type: Text
+    label: "Vorname"
+
+  - identifier: nachname
+    type: Text
+    label: "Nachname"
+
+  - identifier: strasse
+    type: Text
+    label: "Strasse"
+
+  - identifier: plz
+    type: Text
+    label: "PLZ"
+
+  - identifier: ort
+    type: Text
+    label: "Ort"
+
+  - identifier: geburtsdatum
+    type: Text
+    label: "Geburtsdatum"
+
+  - identifier: email
+    type: Text
+    label: "E-Mail"
+
+  - identifier: telefon
+    type: Text
+    label: "Telefon"
+
+  - identifier: stationen
+    type: Collection
+    label: "Lebenslaufstationen"
+    table: tx_keni_lebenslauf_stationen
+    labelField: titel
+    minitems: 1
+    fields:
+      - identifier: typ
+        type: Select
+        renderType: selectSingle
+        label: "Typ"
+        items:
+          - label: "Berufliche Station"
+            value: beruf
+          - label: "Schule"
+            value: schule
+          - label: "Studium"
+            value: studium
+          - label: "Ausbildung"
+            value: ausbildung
+          - label: "Praktikum"
+            value: praktikum
+          - label: "Sonstiges"
+            value: sonstiges
+
+      - identifier: startdatum
+        type: DateTime
+        label: "Startdatum"
+        format: date
+        dbType: date
+
+      - identifier: enddatum
+        type: DateTime
+        label: "Enddatum"
+        format: date
+        dbType: date
+
+      - identifier: aktuell
+        type: Checkbox
+        label: "Aktuell / bis heute"
+
+      - identifier: titel
+        type: Text
+        label: "Titel"
+
+      - identifier: organisation
+        type: Text
+        label: "Organisation"
+
+      - identifier: beschreibung
+        type: Textarea
+        label: "Beschreibung"
+
+  - identifier: kompetenzen
+    type: Collection
+    label: "Kompetenzen"
+    table: tx_keni_lebenslauf_kompetenzen
+    labelField: bezeichnung
+    fields:
+      - identifier: bezeichnung
+        type: Text
+        label: "Bezeichnung"
+
+      - identifier: kategorie
+        type: Select
+        renderType: selectSingle
+        label: "Kategorie"
+        items:
+          - label: "Methode"
+            value: methode
+          - label: "Technologie"
+            value: technologie
+          - label: "Tool"
+            value: tool
+          - label: "Sprache"
+            value: sprache
+          - label: "Sonstiges"
+            value: sonstiges
+
+      - identifier: niveau
+        type: Select
+        renderType: selectSingle
+        label: "Niveau"
+        items:
+          - label: "Einsteiger"
+            value: einsteiger
+          - label: "Grundlagen"
+            value: grundlagen
+          - label: "Sicher"
+            value: sicher
+          - label: "Gut"
+            value: gut
+          - label: "Sehr gut"
+            value: sehr_gut
+          - label: "Muttersprachler"
+            value: muttersprachler
+
+      - identifier: beschreibung
+        type: Textarea
+        label: "Beschreibung"
